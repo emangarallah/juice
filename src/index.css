@@ -732,3 +732,63 @@
   }
   .product-image-shine { display: none; }
 }
+
+
+/* Interactive premium controls for the blender preparation scene. */
+.blender-showcase {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(251,146,60,.17), transparent 35%),
+    radial-gradient(circle at 12% 12%, rgba(253,230,138,.48), transparent 32%),
+    radial-gradient(circle at 90% 82%, rgba(190,242,100,.32), transparent 34%),
+    linear-gradient(145deg,#fff 0%,#fff7ed 48%,#ecfccb 100%);
+}
+.blender-showcase__stage { filter: drop-shadow(0 14px 16px rgba(154,52,18,.10)); }
+.blender-showcase__stage::after {
+  content:""; position:absolute; left:20%; right:20%; bottom:4px; height:18px;
+  border-radius:50%; background:rgba(124,45,18,.12); filter:blur(10px); z-index:-1;
+}
+.blender-showcase__stage.is-paused *,
+.blender-showcase__stage.is-paused *::before,
+.blender-showcase__stage.is-paused *::after { animation-play-state:paused!important; }
+.blender-showcase__fruit { font-size:28px; filter:drop-shadow(0 7px 5px rgba(124,45,18,.2)); }
+.blender-showcase__controls {
+  display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
+  gap:8px; margin:14px auto 13px;
+}
+.blender-showcase__control {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:37px; padding:8px 13px; border-radius:999px;
+  border:1px solid rgba(234,88,12,.18); background:rgba(255,255,255,.88);
+  color:#9a3412; font-size:11px; font-weight:900;
+  box-shadow:0 5px 15px rgba(124,45,18,.06); cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.blender-showcase__control:hover { transform:translateY(-2px); box-shadow:0 9px 20px rgba(124,45,18,.13); }
+.blender-showcase__control:active { transform:scale(.96); }
+.blender-showcase__control--primary {
+  color:white; border-color:#ea580c; background:linear-gradient(135deg,#fb923c,#ea580c);
+}
+.blender-showcase__control:focus-visible { outline:3px solid #fbbf24; outline-offset:3px; }
+.blender-showcase__ingredients {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px;
+  margin:0 auto 13px; padding:12px; max-width:520px;
+  border:1px solid rgba(251,146,60,.2); border-radius:16px;
+  background:rgba(255,255,255,.78); animation:blenderIngredientReveal .35s ease both;
+}
+.blender-showcase__ingredients strong { flex-basis:100%; color:#7c2d12; font-size:11px; }
+.blender-showcase__ingredients span {
+  display:inline-flex; align-items:center; gap:4px; padding:6px 9px;
+  border-radius:999px; background:#fff7ed; color:#9a3412;
+  font-size:10px; font-weight:800;
+}
+@keyframes blenderIngredientReveal {
+  from {opacity:0;transform:translateY(8px) scale(.98)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:480px) {
+  .blender-showcase__control { min-height:35px;padding:7px 10px;font-size:10px; }
+  .blender-showcase__ingredients {gap:6px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .blender-showcase__ingredients {animation:none;}
+}

@@ -1,0 +1,6 @@
+{
+  "name": "JUICE TIME – عصير تايم",
+  "description": "تطبيق ويب متكامل وتفاعلي لمتجر العصائر والمشروبات الطبيعية مع ميزة اصنع عصيرك بنفسك ولوحة تحكم متقدمة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

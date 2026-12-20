@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-arabic: 'Cairo', system-ui, sans-serif;
+    --font-latin: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-display: 'Outfit', 'Cairo', system-ui, sans-serif;
+  }
+
+  [dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  [dir="ltr"] {
+    font-family: var(--font-latin);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes liquidWave {
+  0% {
+    transform: translateX(0) translateZ(0) scaleY(1);
+  }
+  50% {
+    transform: translateX(-25%) translateZ(0) scaleY(0.95);
+  }
+  100% {
+    transform: translateX(-50%) translateZ(0) scaleY(1);
+  }
+}
+
+/* Acrobatic Stunt Animations */
+@keyframes acrobaticFlip {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  15% {
+    transform: translateY(12px) rotate(-4deg) scale(1.2, 0.8);
+  }
+  30% {
+    transform: translateY(-90px) rotate(-110deg) scale(0.9, 1.15);
+  }
+  50% {
+    transform: translateY(-130px) rotate(-200deg) scale(1.1, 1.1);
+  }
+  75% {
+    transform: translateY(-60px) rotate(-310deg) scale(1.05, 0.95);
+  }
+  90% {
+    transform: translateY(8px) rotate(-360deg) scale(1.15, 0.85);
+  }
+  100% {
+    transform: translateY(0) rotate(-360deg) scale(1, 1);
+  }
+}
+
+@keyframes acrobaticTornado {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(-30px) rotate(180deg) scale(1.1);
+  }
+  40% {
+    transform: translateY(-60px) rotate(540deg) scale(1.15);
+  }
+  70% {
+    transform: translateY(-40px) rotate(900deg) scale(1.1);
+  }
+  90% {
+    transform: translateY(-10px) rotate(1080deg) scale(0.95);
+  }
+  100% {
+    transform: translateY(0) rotate(1080deg) scale(1);
+  }
+}
+
+@keyframes acrobaticSpring {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  15% {
+    transform: translateY(16px) scale(1.35, 0.7);
+  }
+  35% {
+    transform: translateY(-110px) scale(0.8, 1.3);
+  }
+  55% {
+    transform: translateY(-70px) scale(1.05, 0.95);
+  }
+  75% {
+    transform: translateY(-20px) scale(0.95, 1.05);
+  }
+  90% {
+    transform: translateY(6px) scale(1.15, 0.9);
+  }
+}
+
+@keyframes acrobaticHandstand {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-40px) rotate(-80deg);
+  }
+  40% {
+    transform: translateY(-70px) rotate(-180deg);
+  }
+  65% {
+    transform: translateY(-75px) rotate(-170deg) scale(1.05);
+  }
+  80% {
+    transform: translateY(-70px) rotate(-190deg) scale(0.95);
+  }
+  95% {
+    transform: translateY(-10px) rotate(-350deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-360deg);
+  }
+}
+
+@keyframes fruitOrbit1 {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(-45px, -65px) rotate(90deg) scale(1.15);
+  }
+  50% {
+    transform: translate(0, -95px) rotate(180deg) scale(1.2);
+  }
+  75% {
+    transform: translate(45px, -65px) rotate(270deg) scale(1.1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes fruitOrbit2 {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(40px, -55px) rotate(-90deg) scale(1.15);
+  }
+  50% {
+    transform: translate(0, -90px) rotate(-180deg) scale(1.2);
+  }
+  75% {
+    transform: translate(-40px, -55px) rotate(-270deg) scale(1.1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-360deg) scale(1);
+  }
+}
+
+@keyframes fruitOrbit3 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(30px, -80px) rotate(120deg);
+  }
+  66% {
+    transform: translate(-30px, -70px) rotate(240deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+.animate-acrobatic-flip {
+  animation: acrobaticFlip 1.4s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+.animate-acrobatic-tornado {
+  animation: acrobaticTornado 1.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-acrobatic-spring {
+  animation: acrobaticSpring 1.2s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+}
+
+.animate-acrobatic-handstand {
+  animation: acrobaticHandstand 1.6s ease-in-out forwards;
+}
+
+.animate-orbit-1 {
+  animation: fruitOrbit1 2s linear infinite;
+}
+
+.animate-orbit-2 {
+  animation: fruitOrbit2 2.2s linear infinite;
+}
+
+.animate-orbit-3 {
+  animation: fruitOrbit3 2.5s linear infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 5s ease-in-out 1.5s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Custom discreet scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Ambient Floating Fruits Animations */
+@keyframes fruitDrift {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translateY(-16px) translateX(8px) rotate(6deg) scale(1.05);
+  }
+  66% {
+    transform: translateY(-8px) translateX(-6px) rotate(-4deg) scale(0.98);
+  }
+}
+
+@keyframes fruitDriftReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translateY(14px) translateX(-8px) rotate(-6deg) scale(1.04);
+  }
+  66% {
+    transform: translateY(6px) translateX(6px) rotate(5deg) scale(0.97);
+  }
+}
+
+@keyframes fruitSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeScrollRTL {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+@keyframes shimmerGlow {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fruit-drift {
+  animation: fruitDrift 6s ease-in-out infinite;
+}
+
+.animate-fruit-drift-slow {
+  animation: fruitDrift 9s ease-in-out infinite;
+}
+
+.animate-fruit-drift-reverse {
+  animation: fruitDriftReverse 7s ease-in-out infinite;
+}
+
+.animate-fruit-spin-slow {
+  animation: fruitSpinSlow 20s linear infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 25s linear infinite;
+}
+
+[dir="rtl"] .animate-marquee {
+  animation: marqueeScrollRTL 25s linear infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmerGlow 2.5s infinite;
+}
+
+/* Scroll Reveal Classes */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-left.is-revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-right.is-revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-scale.is-revealed {
+  opacity: 1;
+  transform: scale(1);
+}

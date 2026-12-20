@@ -105,12 +105,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           
           {/* Header Image and Meta */}
           <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
-            <div className="w-full sm:w-36 h-36 rounded-2xl overflow-hidden bg-orange-50 shrink-0 relative border border-orange-100 shadow-sm">
+            <div className="product-detail__photo w-full sm:w-36 h-36 rounded-2xl overflow-hidden bg-orange-50 shrink-0 relative border border-orange-100 shadow-sm">
               {product.image ? (
                 <img
                   src={product.image}
                   alt={lang === 'ar' ? product.nameAr : product.nameEn}
-                  className="w-full h-full object-cover"
+                  className="product-detail__photo-image w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
               ) : (

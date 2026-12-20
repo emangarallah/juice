@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { OrderStatus } from '../types';
 
 interface BlenderPreparationAnimationProps {
@@ -16,6 +16,9 @@ export const BlenderPreparationAnimation: React.FC<BlenderPreparationAnimationPr
   status = 'preparing'
 }) => {
   const isArabic = lang === 'ar';
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [sceneKey, setSceneKey] = useState(0);
+  const [showRecipe, setShowRecipe] = useState(false);
   const statusCopy = status === 'received'
     ? (isArabic ? 'وصل طلبك! نجهّز الفواكه الطازجة الآن.' : 'Your order is in! We are preparing the fresh fruit.')
     : status === 'confirmed'
@@ -33,7 +36,7 @@ export const BlenderPreparationAnimation: React.FC<BlenderPreparationAnimationPr
         <p>{statusCopy}</p>
       </div>
 
-      <div className="blender-showcase__stage" role="img" aria-label={isArabic ? 'رسوم متحركة لخلاط يمزج الفواكه ويصب العصير في كوب' : 'Animated blender mixing fruit and pouring juice into a cup'}>
+      <div key={sceneKey} className={`blender-showcase__stage ${isPlaying ? 'is-playing' : 'is-paused'}`} role="img" aria-label={isArabic ? 'رسوم متحركة لخلاط يمزج الفواكه ويصب العصير في كوب' : 'Animated blender mixing fruit and pouring juice into a cup'}>
         <span className="blender-showcase__fruit blender-showcase__fruit--orange" aria-hidden="true">🍊</span>
         <span className="blender-showcase__fruit blender-showcase__fruit--strawberry" aria-hidden="true">🍓</span>
         <span className="blender-showcase__fruit blender-showcase__fruit--mango" aria-hidden="true">🥭</span>
@@ -104,6 +107,27 @@ export const BlenderPreparationAnimation: React.FC<BlenderPreparationAnimationPr
         <span className="blender-showcase__bubble blender-showcase__bubble--two" />
         <span className="blender-showcase__bubble blender-showcase__bubble--three" />
       </div>
+
+      <div className="blender-showcase__controls">
+        <button type="button" onClick={() => setIsPlaying((value) => !value)} className="blender-showcase__control">
+          {isPlaying ? 'Ⅱ' : '▶'} <span>{isArabic ? (isPlaying ? 'إيقاف الحركة' : 'تشغيل الحركة') : (isPlaying ? 'Pause' : 'Play')}</span>
+        </button>
+        <button type="button" onClick={() => { setSceneKey((value) => value + 1); setIsPlaying(true); }} className="blender-showcase__control blender-showcase__control--primary">
+          ↻ <span>{isArabic ? 'أعد التحضير' : 'Replay'}</span>
+        </button>
+        <button type="button" onClick={() => setShowRecipe((value) => !value)} className="blender-showcase__control">
+          ✨ <span>{isArabic ? (showRecipe ? 'إخفاء المكونات' : 'شاهد المكونات') : (showRecipe ? 'Hide scene' : 'See scene')}</span>
+        </button>
+      </div>
+      {showRecipe && (
+        <div className="blender-showcase__ingredients">
+          <strong>{isArabic ? 'عناصر توضيحية في مشهد التحضير' : 'Illustrative ingredients in this scene'}</strong>
+          <span>🍊 {isArabic ? 'برتقال' : 'Orange'}</span>
+          <span>🍓 {isArabic ? 'فراولة' : 'Strawberry'}</span>
+          <span>🥭 {isArabic ? 'مانجو' : 'Mango'}</span>
+          <span>🌿 {isArabic ? 'نعناع' : 'Mint'}</span>
+        </div>
+      )}
 
       <div className="blender-showcase__steps" aria-hidden="true">
         <span className="blender-showcase__step blender-showcase__step--active">

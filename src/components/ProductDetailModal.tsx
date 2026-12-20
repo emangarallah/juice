@@ -336,8 +336,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </span>
             </div>
 
-            <span className="text-sm font-black tabular-nums">
-              {totalPrice} {t.currency}
+            <span className="flex flex-col items-end">
+              <span className="text-[10px] font-bold text-white/80">
+                {lang === 'ar' ? 'السعر يتحدث حسب اختياراتك' : 'Live price'}
+              </span>
+              <span className="text-sm font-black tabular-nums">
+                {totalPrice} {t.currency}
+              </span>
             </span>
           </button>
 

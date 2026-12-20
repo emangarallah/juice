@@ -15,6 +15,7 @@ import {
 import { Order, OrderStatus, Language } from '../types';
 import { translations } from '../i18n/translations';
 import { storeService } from '../services/storeService';
+import { BlenderPreparationAnimation } from './BlenderPreparationAnimation';
 
 interface OrderTrackerModalProps {
   orderId: string;
@@ -132,6 +133,8 @@ export const OrderTrackerModal: React.FC<OrderTrackerModalProps> = ({
   };
 
   const currentStageIndex = getStageIndex(order.status);
+  const hasJuiceItems = order.items.some(item => item.isCustomMix || !item.productId.startsWith('prod-coffee-'));
+  const isJuiceBeingPrepared = ['received', 'confirmed', 'preparing'].includes(order.status);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs animate-fade-in overflow-y-auto">
@@ -196,6 +199,10 @@ export const OrderTrackerModal: React.FC<OrderTrackerModalProps> = ({
               </span>
             </div>
           </div>
+
+          {hasJuiceItems && isJuiceBeingPrepared && (
+            <BlenderPreparationAnimation lang={lang} status={order.status} />
+          )}
 
           {/* 6-Stage Timeline */}
           <div className="space-y-4">

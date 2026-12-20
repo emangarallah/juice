@@ -10,7 +10,8 @@ import {
   ShieldCheck, 
   ChevronRight, 
   ChevronLeft,
-  AlertCircle
+  AlertCircle,
+  MessageCircle
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CartItem, Order, Language, Branch } from '../types';
@@ -61,6 +62,45 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const isFreeDelivery = deliveryType === 'pickup' || subtotal >= settings.freeDeliveryThreshold;
   const deliveryFee = deliveryType === 'pickup' ? 0 : (isFreeDelivery ? 0 : settings.deliveryFee);
   const grandTotal = Math.max(0, subtotal - discountAmount + deliveryFee);
+
+  const whatsappPhone = (settings.whatsappPhone || '').replace(/\D/g, '');
+  const isDemoWhatsappNumber = whatsappPhone === '966500123456';
+  const canSendOrderToWhatsApp = whatsappPhone.length >= 8 && !isDemoWhatsappNumber;
+
+  const handleSendOrderToWhatsApp = () => {
+    if (!confirmedOrder || !canSendOrderToWhatsApp) return;
+
+    const itemLines = confirmedOrder.items.map((item, index) => {
+      const addOns = item.selectedAddOns.map(addOn => addOn.nameAr).join('، ');
+      return [
+        `${index + 1}) ${item.productNameAr}`,
+        `   الحجم: ${item.size.nameAr} (${item.size.volume})`,
+        `   الكمية: ${item.quantity}`,
+        `   السكر: ${item.sugarLevel} | الثلج: ${item.iceLevel}`,
+        addOns ? `   الإضافات: ${addOns}` : '',
+        item.specialNotes ? `   ملاحظات: ${item.specialNotes}` : '',
+        `   السعر: ${item.totalPrice} ${settings.currencyAr}`
+      ].filter(Boolean).join('\n');
+    });
+
+    const message = [
+      `طلب جديد من ${settings.storeNameAr}`,
+      `رقم الطلب: ${confirmedOrder.orderNumber}`,
+      `العميل: ${confirmedOrder.customerName}`,
+      `رقم العميل: ${confirmedOrder.customerPhone}`,
+      '',
+      'تفاصيل الطلب:',
+      ...itemLines,
+      '',
+      `طريقة الاستلام: ${confirmedOrder.deliveryType === 'delivery' ? 'توصيل' : 'استلام من الفرع'}`,
+      `العنوان / الفرع: ${confirmedOrder.addressDetails}`,
+      confirmedOrder.deliveryNotes ? `تعليمات: ${confirmedOrder.deliveryNotes}` : '',
+      `الإجمالي: ${confirmedOrder.total} ${settings.currencyAr}`
+    ].filter(Boolean).join('\n');
+
+    const url = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   const handleSubmitOrder = (e: React.FormEvent) => {
     e.preventDefault();
@@ -186,8 +226,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </h3>
                 <p className="text-sm text-slate-600 max-w-md mx-auto mt-2">
                   {lang === 'ar'
-                    ? `شكراً لك يا ${confirmedOrder.customerName}! تم استلام طلبك وبدأ الباريستا في تحضير الفواكه الطازجة.`
-                    : `Thank you, ${confirmedOrder.customerName}! Your order has been placed and fresh pressing has begun.`}
+                    ? `شكراً لك يا ${confirmedOrder.customerName}! تم تسجيل طلبك. أرسل تفاصيله للمحل عبر واتساب لتأكيد التنفيذ.`
+                    : `Thank you, ${confirmedOrder.customerName}! Your order is saved. Send its details to the shop on WhatsApp to confirm fulfillment.`}
                 </p>
               </div>
 
@@ -220,6 +260,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
               {/* Actions */}
               <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+                {canSendOrderToWhatsApp ? (
+                  <button
+                    type="button"
+                    onClick={handleSendOrderToWhatsApp}
+                    className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                  >
+                    <MessageCircle className="w-5 h-5" />
+                    <span>{lang === 'ar' ? 'إرسال الطلب للمحل عبر واتساب' : 'Send order to the shop on WhatsApp'}</span>
+                  </button>
+                ) : (
+                  <p className="text-[11px] leading-5 text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+                    {lang === 'ar'
+                      ? 'لتفعيل إرسال الطلب للمحل، أدخل رقم واتساب الحقيقي مع مفتاح الدولة في إعدادات المتجر. الطلبات هنا تُحفظ محلياً فقط.'
+                      : 'To send orders to the shop, add its real WhatsApp number with country code in Store Settings. Orders in this demo are stored locally only.'}
+                  </p>
+                )}
                 <button
                   onClick={handleFinishAndTrack}
                   className="w-full py-4 rounded-2xl bg-orange-600 hover:bg-orange-700 active:scale-95 text-white font-extrabold text-sm shadow-lg shadow-orange-600/30 flex items-center justify-center gap-2 cursor-pointer transition-all"

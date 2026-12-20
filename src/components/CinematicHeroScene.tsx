@@ -129,8 +129,8 @@ export const CinematicHeroScene: React.FC<CinematicHeroSceneProps> = ({
 
             <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-white/90 drop-shadow-lg sm:mx-0 sm:text-lg">
               {lang === 'ar'
-                ? 'فاكهة طازجة، نكهات تحبها، وتجربة عصير تايم التي تجعل كل يوم ألذ.'
-                : 'Fresh fruit, flavors you love, and the Juice Time experience that makes every day taste better.'}
+                ? 'عصائر طازجة وقهوة مختصة ومشروبات باردة، حضّر طلبك بالطريقة التي تحبها.'
+                : 'Fresh juices, specialty coffee and chilled drinks, customized just the way you like them.'}
             </p>
 
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:justify-start">

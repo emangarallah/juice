@@ -9,7 +9,8 @@ export type CategoryId =
   | 'custom-mix'
   | 'fruit-salads'
   | 'fruit-boxes'
-  | 'special-offers';
+  | 'special-offers'
+  | 'coffee';
 
 export interface Category {
   id: CategoryId;

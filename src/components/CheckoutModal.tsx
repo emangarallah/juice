@@ -17,6 +17,7 @@ import confetti from 'canvas-confetti';
 import { CartItem, Order, Language, Branch } from '../types';
 import { translations } from '../i18n/translations';
 import { storeService } from '../services/storeService';
+import { BlenderPreparationAnimation } from './BlenderPreparationAnimation';
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -230,6 +231,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     : `Thank you, ${confirmedOrder.customerName}! Your order is saved. Send its details to the shop on WhatsApp to confirm fulfillment.`}
                 </p>
               </div>
+
+              {confirmedOrder.items.some(item => item.isCustomMix || !item.productId.startsWith('prod-coffee-')) && (
+                <BlenderPreparationAnimation lang={lang} status={confirmedOrder.status} />
+              )}
 
               {/* Order Info Card */}
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 max-w-md mx-auto text-start space-y-2.5 text-xs">

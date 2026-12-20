@@ -36,6 +36,21 @@ export const AVAILABLE_ADDONS: AddOnOption[] = [
   { id: 'protein', nameAr: 'جرعة واي بروتين (20g)', nameEn: 'Whey Protein Scoop (20g)', price: 8, calories: 110 }
 ];
 
+export const COFFEE_SIZES: ProductSize[] = [
+  { id: 'S', nameAr: 'صغير', nameEn: 'Small', volume: '240 ml / 8 oz', priceDiff: 0 },
+  { id: 'M', nameAr: 'وسط', nameEn: 'Medium', volume: '355 ml / 12 oz', priceDiff: 5 },
+  { id: 'L', nameAr: 'كبير', nameEn: 'Large', volume: '475 ml / 16 oz', priceDiff: 9 }
+];
+
+export const COFFEE_ADDONS: AddOnOption[] = [
+  { id: 'coffee-extra-shot', nameAr: 'شوت إسبريسو إضافي', nameEn: 'Extra Espresso Shot', price: 6, calories: 5 },
+  { id: 'coffee-vanilla', nameAr: 'سيروب فانيليا', nameEn: 'Vanilla Syrup', price: 3, calories: 35 },
+  { id: 'coffee-caramel', nameAr: 'سيروب كراميل', nameEn: 'Caramel Syrup', price: 3, calories: 40 },
+  { id: 'coffee-hazelnut', nameAr: 'سيروب بندق', nameEn: 'Hazelnut Syrup', price: 3, calories: 40 },
+  { id: 'coffee-oat-milk', nameAr: 'حليب الشوفان', nameEn: 'Oat Milk', price: 5, calories: 45 },
+  { id: 'coffee-whipped-cream', nameAr: 'كريمة مخفوقة', nameEn: 'Whipped Cream', price: 4, calories: 70 }
+];
+
 export const MIX_BASE_INGREDIENTS: CustomMixIngredient[] = [
   { id: 'base-orange', nameAr: 'برتقال طبيعي معصور', nameEn: 'Fresh Squeezed Orange', color: '#ea580c', extraPrice: 0, category: 'base', icon: '🍊' },
   { id: 'base-mango', nameAr: 'مانجو فرغلي كريمي', nameEn: 'Creamy Mango Puree', color: '#eab308', extraPrice: 2, category: 'base', icon: '🥭' },
@@ -76,6 +91,15 @@ export const INITIAL_CATEGORIES: Category[] = [
     descriptionEn: 'Layered signature cocktails crafted with exotic fresh fruits',
     iconName: 'GlassWater',
     order: 2
+  },
+  {
+    id: 'coffee',
+    nameAr: 'القهوة المختصة',
+    nameEn: 'Specialty Coffee',
+    descriptionAr: 'قهوة محضرة طازجاً مع خيارات ساخنة وباردة وإضافات حسب ذوقك',
+    descriptionEn: 'Freshly prepared hot and iced coffee with customizable add-ons',
+    iconName: 'Coffee',
+    order: 3
   },
   {
     id: 'smoothies',
@@ -364,6 +388,124 @@ export const INITIAL_PRODUCTS: Product[] = [
     availableAddOns: AVAILABLE_ADDONS,
     allowedSugarLevels: ['0%', '25%', '50%', '100%'],
     allowedIceLevels: ['light', 'normal']
+  }  {
+    id: 'prod-coffee-espresso',
+    nameAr: 'إسبريسو',
+    nameEn: 'Espresso',
+    descriptionAr: 'جرعة قهوة مركزة بطبقة كريما ذهبية ونكهة متوازنة.',
+    descriptionEn: 'A concentrated espresso shot with a golden crema and balanced flavor.',
+    categoryId: 'coffee',
+    basePrice: 10,
+    image: 'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85',
+    rating: 4.9,
+    reviewsCount: 86,
+    calories: 5,
+    isBestSeller: true,
+    inStock: true,
+    sizes: COFFEE_SIZES,
+    availableAddOns: COFFEE_ADDONS,
+    allowedSugarLevels: ['0%', '25%', '50%', '100%']
+  },
+  {
+    id: 'prod-coffee-americano',
+    nameAr: 'أمريكانو',
+    nameEn: 'Americano',
+    descriptionAr: 'إسبريسو ممزوج بالماء الساخن لقهوة سوداء ناعمة ومتوازنة.',
+    descriptionEn: 'Espresso topped with hot water for a smooth, balanced black coffee.',
+    categoryId: 'coffee',
+    basePrice: 14,
+    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85',
+    rating: 4.8,
+    reviewsCount: 74,
+    calories: 10,
+    inStock: true,
+    sizes: COFFEE_SIZES,
+    availableAddOns: COFFEE_ADDONS,
+    allowedSugarLevels: ['0%', '25%', '50%', '100%']
+  },
+  {
+    id: 'prod-coffee-cappuccino',
+    nameAr: 'كابتشينو',
+    nameEn: 'Cappuccino',
+    descriptionAr: 'إسبريسو مع الحليب المبخر ورغوة ناعمة.',
+    descriptionEn: 'Espresso with steamed milk and a silky foam finish.',
+    categoryId: 'coffee',
+    basePrice: 18,
+    image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=85',
+    rating: 4.9,
+    reviewsCount: 109,
+    inStock: true,
+    sizes: COFFEE_SIZES,
+    availableAddOns: COFFEE_ADDONS,
+    allowedSugarLevels: ['0%', '25%', '50%', '100%']
+  },
+  {
+    id: 'prod-coffee-latte',
+    nameAr: 'لاتيه',
+    nameEn: 'Caffè Latte',
+    descriptionAr: 'إسبريسو مخملي مع الحليب المبخر بطعم غني ومتوازن.',
+    descriptionEn: 'Velvety espresso blended with steamed milk for a rich, balanced cup.',
+    categoryId: 'coffee',
+    basePrice: 19,
+    image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85',
+    rating: 4.9,
+    reviewsCount: 132,
+    isBestSeller: true,
+    inStock: true,
+    sizes: COFFEE_SIZES,
+    availableAddOns: COFFEE_ADDONS,
+    allowedSugarLevels: ['0%', '25%', '50%', '100%']
+  },
+  {
+    id: 'prod-coffee-spanish-latte',
+    nameAr: 'سبانش لاتيه',
+    nameEn: 'Spanish Latte',
+    descriptionAr: 'لاتيه بلمسة حليب مكثف حلو وقوام كريمي.',
+    descriptionEn: 'A creamy latte gently sweetened with condensed milk.',
+    categoryId: 'coffee',
+    basePrice: 22,
+    image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85',
+    rating: 4.95,
+    reviewsCount: 158,
+    isNew: true,
+    inStock: true,
+    sizes: COFFEE_SIZES,
+    availableAddOns: COFFEE_ADDONS,
+    allowedSugarLevels: ['0%', '25%', '50%', '100%']
+  },
+  {
+    id: 'prod-coffee-iced-mocha',
+    nameAr: 'آيس موكا',
+    nameEn: 'Iced Mocha',
+    descriptionAr: 'قهوة باردة ممزوجة بالشوكولاتة والحليب والثلج.',
+    descriptionEn: 'Chilled espresso blended with chocolate, milk and ice.',
+    categoryId: 'coffee',
+    basePrice: 24,
+    image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85',
+    rating: 4.9,
+    reviewsCount: 91,
+    inStock: true,
+    sizes: COFFEE_SIZES,
+    availableAddOns: COFFEE_ADDONS,
+    allowedSugarLevels: ['0%', '25%', '50%', '100%'],
+    allowedIceLevels: ['none', 'light', 'normal']
+  },
+  {
+    id: 'prod-coffee-cold-brew',
+    nameAr: 'كولد برو',
+    nameEn: 'Cold Brew',
+    descriptionAr: 'قهوة مستخلصة على البارد لنكهة ناعمة ومنعشة.',
+    descriptionEn: 'Slow-steeped cold coffee with a smooth, refreshing finish.',
+    categoryId: 'coffee',
+    basePrice: 21,
+    image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=85',
+    rating: 4.85,
+    reviewsCount: 67,
+    inStock: true,
+    sizes: COFFEE_SIZES,
+    availableAddOns: COFFEE_ADDONS,
+    allowedSugarLevels: ['0%', '25%', '50%', '100%'],
+    allowedIceLevels: ['none', 'light', 'normal']
   }
 ];
 
@@ -635,8 +777,39 @@ class StoreService {
     }
   }
 
+  private migrateCoffeeMenu(): void {
+    const migrationKey = 'juicetime_coffee_menu_v1';
+    try {
+      if (localStorage.getItem(migrationKey) === 'done') return;
+
+      const savedCategories = localStorage.getItem('juicetime_categories');
+      if (savedCategories) {
+        const categories = JSON.parse(savedCategories) as Category[];
+        const coffeeCategory = INITIAL_CATEGORIES.find(category => category.id === 'coffee');
+        if (coffeeCategory && !categories.some(category => category.id === 'coffee')) {
+          categories.push(coffeeCategory);
+          localStorage.setItem('juicetime_categories', JSON.stringify(categories));
+        }
+      }
+
+      const savedProducts = localStorage.getItem('juicetime_products');
+      if (savedProducts) {
+        const products = JSON.parse(savedProducts) as Product[];
+        INITIAL_PRODUCTS.filter(product => product.categoryId === 'coffee').forEach(product => {
+          if (!products.some(saved => saved.id === product.id)) products.push(product);
+        });
+        localStorage.setItem('juicetime_products', JSON.stringify(products));
+      }
+
+      localStorage.setItem(migrationKey, 'done');
+    } catch (error) {
+      console.warn('Coffee menu migration could not be completed.', error);
+    }
+  }
+
   // Categories
   getCategories(): Category[] {
+    this.migrateCoffeeMenu();
     return this.getStorageItem<Category[]>('categories', INITIAL_CATEGORIES);
   }
 
@@ -658,6 +831,7 @@ class StoreService {
 
   // Products
   getProducts(): Product[] {
+    this.migrateCoffeeMenu();
     return this.getStorageItem<Product[]>('products', INITIAL_PRODUCTS);
   }
 

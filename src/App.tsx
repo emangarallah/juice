@@ -331,7 +331,7 @@ export default function App() {
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-                    {lang === 'ar' ? 'العصائر الأكثر طلباً' : 'Best Sellers'}
+                    {lang === 'ar' ? 'المشروبات الأكثر طلباً' : 'Best Sellers'}
                   </h2>
                   <p className="text-xs text-slate-500">
                     {lang === 'ar' ? 'المشروبات التي نالت أعلى تقييمات من عملائنا' : 'Customer favorites and top-rated refreshment picks'}
@@ -381,7 +381,7 @@ export default function App() {
           {/* Section Heading */}
           <div className="text-center sm:text-start mb-6">
             <span className="text-xs font-extrabold text-orange-600 uppercase tracking-widest block mb-1">
-              {lang === 'ar' ? 'منيو عصير تايم المتنوع' : 'Juice Time Orchard Menu'}
+              {lang === 'ar' ? 'منيو العصائر والقهوة' : 'Juice & Coffee Menu'}
             </span>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900">

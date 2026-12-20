@@ -388,7 +388,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     availableAddOns: AVAILABLE_ADDONS,
     allowedSugarLevels: ['0%', '25%', '50%', '100%'],
     allowedIceLevels: ['light', 'normal']
-  }  {
+  },
+  {
     id: 'prod-coffee-espresso',
     nameAr: 'إسبريسو',
     nameEn: 'Espresso',

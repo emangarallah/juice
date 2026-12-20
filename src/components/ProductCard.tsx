@@ -9,7 +9,7 @@ interface ProductCardProps {
   isFavorite: boolean;
   onToggleFavorite: (productId: string) => void;
   onOpenCustomize: (product: Product) => void;
-  onQuickAddToCart: (product: Product) => void;
+  onQuickAddToCart: (product: Product, origin?: { x: number; y: number }) => void;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
@@ -23,23 +23,42 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const [imgError, setImgError] = useState(false);
   const t = translations[lang];
 
+  const handleImagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
+    e.currentTarget.style.setProperty('--product-tilt-x', `${x.toFixed(2)}deg`);
+    e.currentTarget.style.setProperty('--product-tilt-y', `${y.toFixed(2)}deg`);
+  };
+
+  const resetImagePointer = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.setProperty('--product-tilt-x', '0deg');
+    e.currentTarget.style.setProperty('--product-tilt-y', '0deg');
+  };
+
   return (
     <div className="group bg-white rounded-3xl border border-slate-100/90 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:scale-[1.015] hover:border-orange-200 transition-all duration-300 flex flex-col overflow-hidden relative">
       
       {/* Product Image Area */}
       <div 
         onClick={() => onOpenCustomize(product)}
-        className="relative w-full h-48 sm:h-52 bg-gradient-to-tr from-amber-50 to-orange-50 overflow-hidden cursor-pointer"
+        onPointerMove={handleImagePointerMove}
+        onPointerLeave={resetImagePointer}
+        className="product-image-frame relative w-full h-48 sm:h-52 bg-gradient-to-tr from-amber-50 to-orange-50 overflow-hidden cursor-pointer"
       >
         {!imgError && product.image ? (
-          <img
-            src={product.image}
-            alt={lang === 'ar' ? product.nameAr : product.nameEn}
-            onError={() => setImgError(true)}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            referrerPolicy="no-referrer"
-            loading="lazy"
-          />
+          <div className="product-card__art">
+            <img
+              src={product.image}
+              alt={lang === 'ar' ? product.nameAr : product.nameEn}
+              onError={() => setImgError(true)}
+              className="product-card__photo w-full h-full object-cover"
+              referrerPolicy="no-referrer"
+              loading="lazy"
+              draggable={false}
+            />
+          </div>
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-6 text-orange-400 bg-orange-50/70">
             <Citrus className="w-14 h-14 mb-2 animate-bounce" />
@@ -48,6 +67,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </span>
           </div>
         )}
+
+        <span className="product-image-shine" aria-hidden="true" />
+        <span className="product-image-hint" aria-hidden="true">{lang === 'ar' ? 'اضغط للتخصيص' : 'Tap to customize'}</span>
 
         {/* Favorite Heart Button */}
         <button
@@ -135,7 +157,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="flex items-center gap-1.5">
             {/* Quick Add with defaults */}
             <button
-              onClick={() => onQuickAddToCart(product)}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                onQuickAddToCart(product, {
+                  x: rect.left + rect.width / 2,
+                  y: rect.top + rect.height / 2
+                });
+              }}
               className="p-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-600 hover:text-orange-700 transition-colors cursor-pointer"
               title={lang === 'ar' ? 'إضافة سريعة' : 'Quick add'}
             >

@@ -30,6 +30,7 @@ import { BottomNav } from './components/BottomNav';
 import { HeroSection } from './components/HeroSection';
 import { CategoryFilter } from './components/CategoryFilter';
 import { ProductCard } from './components/ProductCard';
+import { JuiceMoodFinder } from './components/JuiceMoodFinder';
 import { MixJuiceStudio } from './components/MixJuiceStudio';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
@@ -128,7 +129,7 @@ export default function App() {
   };
 
   // Cart actions
-  const handleAddToCart = (item: CartItem) => {
+  const handleAddToCart = (item: CartItem, origin?: { x: number; y: number }) => {
     const updated = storeService.addToCart(item);
     setCart([...updated]);
 
@@ -136,8 +137,8 @@ export default function App() {
     setFlyEvent({
       id: `fly-${Date.now()}`,
       image: item.productImage,
-      startX: window.innerWidth > 640 ? window.innerWidth / 2 : window.innerWidth * 0.45,
-      startY: window.innerHeight * 0.55
+      startX: origin?.x ?? (window.innerWidth > 640 ? window.innerWidth / 2 : window.innerWidth * 0.45),
+      startY: origin?.y ?? window.innerHeight * 0.55
     });
 
     showToast(
@@ -158,7 +159,7 @@ export default function App() {
     showToast('info', lang === 'ar' ? 'تم حذف العنصر من السلة' : 'Item removed from cart');
   };
 
-  const handleQuickAdd = (product: Product) => {
+  const handleQuickAdd = (product: Product, origin?: { x: number; y: number }) => {
     const cartItem: CartItem = {
       id: `ci-${Date.now()}`,
       productId: product.id,
@@ -173,7 +174,7 @@ export default function App() {
       quantity: 1,
       totalPrice: product.basePrice
     };
-    handleAddToCart(cartItem);
+    handleAddToCart(cartItem, origin);
   };
 
   const handleToggleFavorite = (productId: string) => {
@@ -307,6 +308,15 @@ export default function App() {
 
       {/* High-Energy Animated Marquee Ribbon 1 */}
       <MarqueeTicker lang={lang} variant="orange" />
+
+      {/* Help customers discover a drink that matches their mood */}
+      <ScrollReveal animation="up" delay={90}>
+        <JuiceMoodFinder
+          products={products}
+          lang={lang}
+          onSelectProduct={setSelectedProductForDetail}
+        />
+      </ScrollReveal>
 
       {/* 4. Mix Your Own Juice Interactive Studio Showcase */}
       <ScrollReveal animation="scale" delay={100}>

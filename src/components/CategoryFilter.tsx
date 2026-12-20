@@ -9,6 +9,7 @@ import {
   Apple, 
   Package, 
   Flame, 
+  Coffee,
   Layers 
 } from 'lucide-react';
 import { Category, CategoryId, Language } from '../types';
@@ -37,6 +38,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
       case 'Apple': return <Apple className="w-4 h-4" />;
       case 'Package': return <Package className="w-4 h-4" />;
       case 'Flame': return <Flame className="w-4 h-4" />;
+      case 'Coffee': return <Coffee className="w-4 h-4" />;
       default: return <Citrus className="w-4 h-4" />;
     }
   };

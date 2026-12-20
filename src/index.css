@@ -392,3 +392,42 @@
   opacity: 1;
   transform: scale(1);
 }
+
+
+/* Full-screen Juice Time commercial hero */
+@keyframes juiceHeroCameraDrift {
+  0%, 100% { transform: scale(1.045) translate3d(0, 0, 0); }
+  50% { transform: scale(1.12) translate3d(-0.7%, -0.35%, 0); }
+}
+@keyframes juiceHeroFruitFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+  50% { transform: translate3d(0, -24px, 0) rotate(9deg); }
+}
+.juice-hero { isolation: isolate; }
+.juice-hero__photo {
+  object-fit: cover;
+  animation: juiceHeroCameraDrift 22s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+.juice-hero.is-sipping .juice-hero__photo {
+  animation-duration: 2.2s;
+  filter: saturate(1.12) brightness(1.08);
+}
+.juice-hero-fruit {
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,.25));
+  animation: juiceHeroFruitFloat 6s ease-in-out infinite;
+}
+.juice-hero-fruit--mango { animation-delay: -1.7s; animation-duration: 7.5s; }
+.juice-hero-fruit--berry { animation-delay: -3.1s; animation-duration: 8s; }
+.juice-hero-fruit--leaf { animation-delay: -2.4s; animation-duration: 5.5s; }
+@media (max-width: 640px) {
+  .juice-hero { min-height: 720px; height: calc(100svh - 64px); }
+  .juice-hero__photo { object-position: 58% center !important; }
+  .juice-hero-fruit { opacity: .8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .juice-hero__photo, .juice-hero-fruit { animation: none !important; }
+  .juice-hero__photo { transform: none !important; }
+}

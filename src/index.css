@@ -431,3 +431,223 @@
   .juice-hero__photo, .juice-hero-fruit { animation: none !important; }
   .juice-hero__photo { transform: none !important; }
 }
+
+
+/* Live juice preparation scene: fruit drops in, blender spins, juice is poured. */
+.blender-showcase {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 18px 16px;
+  border: 1px solid rgba(251, 146, 60, .22);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(253, 230, 138, .32), transparent 34%),
+    radial-gradient(circle at 86% 72%, rgba(190, 242, 100, .20), transparent 30%),
+    linear-gradient(135deg, #fffaf0 0%, #fff7ed 48%, #f7fee7 100%);
+  box-shadow: 0 16px 36px rgba(124, 45, 18, .08);
+  text-align: center;
+}
+.blender-showcase__heading { position: relative; z-index: 2; }
+.blender-showcase__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c2410c;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.blender-showcase__live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34,197,94,.12);
+  animation: blenderLivePulse 1.4s ease-in-out infinite;
+}
+.blender-showcase__heading h3 {
+  margin: 6px 0 2px;
+  color: #431407;
+  font-size: clamp(17px, 3vw, 22px);
+  font-weight: 950;
+}
+.blender-showcase__heading p {
+  margin: 0;
+  color: #9a3412;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+.blender-showcase__stage {
+  position: relative;
+  width: min(100%, 390px);
+  height: 220px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+.blender-showcase__stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 22px 8% 3px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(251,146,60,.16), rgba(163,230,53,.05) 58%, transparent 72%);
+}
+.blender-showcase__illustration {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.blender-showcase__fruit {
+  position: absolute;
+  z-index: 3;
+  top: 5px;
+  font-size: 23px;
+  filter: drop-shadow(0 5px 4px rgba(124,45,18,.16));
+  animation: blenderFruitDrop 2.9s cubic-bezier(.42,0,.58,1) infinite;
+}
+.blender-showcase__fruit--orange { left: 31%; animation-delay: -.4s; }
+.blender-showcase__fruit--strawberry { left: 44%; animation-delay: -1.35s; }
+.blender-showcase__fruit--mango { left: 55%; animation-delay: -2.1s; }
+.blender-showcase__fruit--leaf { left: 23%; top: 28px; font-size: 18px; animation-delay: -2.5s; }
+.blender-showcase__liquid {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: blenderLiquidMix 2.2s ease-in-out infinite alternate;
+}
+.blender-showcase__liquid-wave {
+  stroke-dasharray: 24 12;
+  animation: blenderWave 1s linear infinite;
+}
+.blender-showcase__blades {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blenderBladeSpin .38s linear infinite;
+}
+.blender-showcase__pour {
+  stroke-dasharray: 14 8;
+  animation: blenderPour 1.25s ease-in-out infinite;
+}
+.blender-showcase__cup-fill {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: blenderCupFill 2.8s ease-in-out infinite;
+}
+.blender-showcase__sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blenderSparkle 1.5s ease-in-out infinite;
+}
+.blender-showcase__bubble {
+  position: absolute;
+  z-index: 2;
+  bottom: 46px;
+  left: 35%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 50%;
+  background: rgba(253,230,138,.8);
+  animation: blenderBubbleRise 1.9s ease-out infinite;
+}
+.blender-showcase__bubble--two { left: 39%; bottom: 40px; width: 5px; height: 5px; animation-delay: -.65s; }
+.blender-showcase__bubble--three { left: 47%; bottom: 51px; width: 6px; height: 6px; animation-delay: -1.2s; }
+.blender-showcase__steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 360px;
+  margin: -2px auto 0;
+}
+.blender-showcase__steps > i {
+  flex: 1;
+  max-width: 32px;
+  height: 2px;
+  border-radius: 4px;
+  background: #fed7aa;
+}
+.blender-showcase__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #9a3412;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.blender-showcase__step b {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffedd5;
+  color: #c2410c;
+  font-size: 10px;
+}
+.blender-showcase__step--mixing b {
+  color: white;
+  background: #ea580c;
+  box-shadow: 0 0 0 4px rgba(234,88,12,.12);
+  animation: blenderLivePulse 1.4s ease-in-out infinite;
+}
+.blender-showcase__step--serve { opacity: .65; }
+
+@keyframes blenderFruitDrop {
+  0%, 12% { opacity: 0; transform: translateY(-12px) rotate(-35deg) scale(.65); }
+  28% { opacity: 1; }
+  65% { opacity: 1; transform: translateY(72px) rotate(145deg) scale(1); }
+  82%, 100% { opacity: 0; transform: translateY(116px) rotate(250deg) scale(.45); }
+}
+@keyframes blenderLiquidMix {
+  from { transform: scaleY(.82) skewX(-2deg); filter: saturate(.92); }
+  to { transform: scaleY(1.05) skewX(2deg); filter: saturate(1.16); }
+}
+@keyframes blenderWave {
+  to { stroke-dashoffset: -36; }
+}
+@keyframes blenderBladeSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes blenderPour {
+  0%, 18% { opacity: .25; stroke-dashoffset: 32; }
+  55%, 100% { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes blenderCupFill {
+  0%, 16% { transform: translateY(14px); }
+  65%, 100% { transform: translateY(0); }
+}
+@keyframes blenderBubbleRise {
+  0% { opacity: 0; transform: translateY(0) scale(.6); }
+  25% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-68px) scale(1.2); }
+}
+@keyframes blenderSparkle {
+  0%, 100% { opacity: .25; transform: scale(.65) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(45deg); }
+}
+@keyframes blenderLivePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.88); }
+}
+@media (max-width: 480px) {
+  .blender-showcase { padding: 15px 10px 13px; border-radius: 20px; }
+  .blender-showcase__stage { height: 188px; max-width: 330px; }
+  .blender-showcase__steps { gap: 4px; }
+  .blender-showcase__steps > i { max-width: 18px; }
+  .blender-showcase__step { gap: 3px; font-size: 9px; }
+  .blender-showcase__step b { width: 17px; height: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blender-showcase *,
+  .blender-showcase *::before,
+  .blender-showcase *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .blender-showcase__fruit { opacity: .65; transform: translateY(50px) !important; }
+  .blender-showcase__pour { opacity: 1; stroke-dasharray: none; }
+}

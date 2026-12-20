@@ -651,3 +651,84 @@
   .blender-showcase__fruit { opacity: .65; transform: translateY(50px) !important; }
   .blender-showcase__pour { opacity: 1; stroke-dasharray: none; }
 }
+
+
+/* Customer-facing motion: gently drifting drink photography and tactile tilt. */
+@keyframes productCardFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.015); }
+  50% { transform: translate3d(0, -5px, 0) scale(1.045); }
+}
+.product-image-frame { perspective: 1000px; isolation: isolate; }
+.product-card__art {
+  position: absolute;
+  inset: 0;
+  animation: productCardFloat 7s ease-in-out infinite;
+  transform-origin: center;
+}
+.product-card__photo {
+  display: block;
+  transform: perspective(900px) rotateX(var(--product-tilt-y, 0deg)) rotateY(var(--product-tilt-x, 0deg)) scale(1.035);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .45s ease;
+  filter: saturate(1.04);
+  will-change: transform;
+}
+.product-image-frame:hover .product-card__art { animation-play-state: paused; }
+.product-image-frame:hover .product-card__photo {
+  transform: perspective(900px) rotateX(var(--product-tilt-y, 0deg)) rotateY(var(--product-tilt-x, 0deg)) scale(1.13);
+  filter: saturate(1.22) contrast(1.03);
+}
+.product-image-shine {
+  position: absolute;
+  z-index: 1;
+  inset: -30% auto -30% -55%;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.44), transparent);
+  transform: skewX(-22deg) translateX(-160%);
+  transition: transform .9s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.product-image-frame:hover .product-image-shine { transform: skewX(-22deg) translateX(560%); }
+.product-image-hint {
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  left: 50%;
+  transform: translate(-50%, 8px);
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.88);
+  color: #9a3412;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .01em;
+  opacity: 0;
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 5px 18px rgba(15,23,42,.12);
+}
+.product-image-frame:hover .product-image-hint,
+.product-image-frame:focus-within .product-image-hint {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.product-detail__photo-image {
+  animation: productDetailFloat 6s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes productDetailFloat {
+  0%, 100% { transform: scale(1.04) translateY(0); }
+  50% { transform: scale(1.1) translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card__art,
+  .product-detail__photo-image {
+    animation: none !important;
+  }
+  .product-card__photo {
+    transform: none !important;
+    transition: none !important;
+  }
+  .product-image-shine { display: none; }
+}
